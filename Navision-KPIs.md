@@ -23,9 +23,62 @@ A continuació s'indicaran els indicadors que hem seleccionat per a monitorejar 
 
 
 - **Quantitat de jugadors que han superat un nivell**
-  - En aquest indicador volem saber quants jugadors superen cadascun dels nivells a cada partida.
+  - En aquest indicador volem saber quants jugadors superen cadascun dels nivells en promig.
   - La unitat de mesura seran un enter que indicarà la quantitat de jugadors que han superat un nivell.
   - La peridiocitat en que recalcularà aquest indicador serà després de que un nivell hagi sigut superat.
   - Aquest indicador és necessari per a conèixer com seria un grup promig del nostre grup i dissenyar nous nivells basats en aquesta mètrica.
-  -  Permet identificar millorar nivells i crear-ne de nous tenint en compte la quantitat de jugadors que acostumen a jugar-los..
-  - ***Exemple*** A la partida amb ID 34 han superat el nivell 3 6 jugadors.
+  - Permet identificar millorar nivells i crear-ne de nous tenint en compte la quantitat de jugadors que acostumen a jugar-los..
+  - ***Exemple*** El nivell 3 sol ser superat per 6 jugadors.
+
+## Taules a generar
+
+- **players** - Es guardan les dades necessàries pels jugadors:
+  - ID
+  - Nom
+  - Quantitat de partides
+
+- **games** - Es guarden les dades necessàries per a les partides:
+  - ID
+  - Hora de començament de la partida
+  - Hora de finalització de la partida (es superen tots els nivells o ens quedem sense jugadors [menys de dos]).
+
+- **levels** - Es guarden les dades necessàries per a les estadísituqes dels nivells:
+  - ID
+  - Estimaticó del temps per a completar-ho
+
+- **players_levels** - Es guarden les dades que convergen totes les taules anteriors:
+  - ID
+  - Temps en superar el nivell
+  - Hora a la que ha començat el nivell
+  - Hora a la que s'ha superat el nivell
+  - ID partida
+  - ID jugador
+  - ID nivell
+
+- **player_categories** - Es guarden les categories que tenen els jugadors a cadascun dels nivells:
+  - ID
+  - Categoria
+  - ID jugador
+  - ID nivell 
+
+### Diagrama de la base de dades per a les KPIs
+<img width="884" height="523" alt="imatge" src="https://github.com/user-attachments/assets/f4d85214-fd04-4ceb-8f52-b32839ef9d57" />
+
+## Càlcul de les mètriques KPIs
+
+- **Temps promig que es triga en superar un nivell** 
+  - Recorrem cadascun dels nivells a la taula *levels*.
+  - Busquem totes les entrades que tinguin l'ID a la taula *players_levels*.
+  - Calculem la mitjana de temps en superar el nivel.
+
+- **Quantitat de vegades que un jugador ha superat un nivell**
+  - Agafem tots els IDs dels nivells
+  - Recorrem cadascun dels jugadors a la taula *players*.
+  - Busquem totes les entrades a la taula *players_levels* d'aquest jugador i el nivell.
+  - Comptem les vegades que s'ha jugat i actualitzem la taula *players_categories*.
+
+- **Quantitat de jugadors que han superat un nivell**
+  - Agafem tots els IDs dels nivells.
+  - Busquem totes les entrades que tinguin l'ID a la taula *players_levels*.
+  - Agrupem els resultats per l'ID de la partida.
+  - Calculem la mitjana.
