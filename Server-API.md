@@ -12,25 +12,25 @@
 ## Input (Clients --> Server)
 These are the keys that server expects to receive, and the additional information that needs to be provided with it.
 
-| Message type (`"type"`) | Description | Fields |
+| `"type"` | Description | `"payload"` |
 |:--------------|:-------------|:--------|
-| `JOIN` | Mobile Client wants to join the game | `payload: String` (username) |
-| `MOVE` | Mobile Client sends direction of movement | `payload: String` ("LEFT" \| "RIGHT") |
-| `JUMP` | Mobile Client sends action of jumping | `payload: null` |
-| `SPECTATE` | Flutter Client joins game as spectator  | `payload: null` |
+| `JOIN` | Mobile Client wants to join the game | `String` username |
+| `MOVE` | Mobile Client sends direction of movement | `String` ("LEFT" \| "RIGHT") |
+| `JUMP` | Mobile Client sends action of jumping | `null` |
+| `SPECTATE` | Flutter Client joins game as spectator  | `null` |
 
 ## Output (Server --> Clients)
 These are the keys that server will send to clients when needed.
 
-| Message type (`"type"`) | Description | Fields |
+| `"type"` | Description | `"payload"` |
 |:--------------|:-------------|:--------|
-| `PLAYERS` | Server sends information of current players | `payload: JSON` |
-| `GAMESTATE` | Server sends information of current game, including players and match | `payload: JSON` |
-| `GAME START` | Server informs that game goes from waiting room to play | `payload: null` |
-| `ACCEPTED JOIN` | Server confirms Mobile Clients of accepted join requests | `payload: null` |
-| `REFUSED JOIN` | Server negates Mobile Clients joining the game | `payload: null` |
-| `ACCEPTED SPECTATE` | Server confirms Flutter Clients of accepted spectate requests  | `payload: null` |
-| `REFUSED SPECTATE` | Server negates Flutter Clients spectating the game | `payload: null` |
+| `PLAYERS` | Server sends information of current players | `JSON` |
+| `GAMESTATE` | Server sends information of current game, including players and match | `JSON` |
+| `GAME START` | Server informs that game goes from waiting room to play | `null` |
+| `ACCEPTED JOIN` | Server confirms Mobile Clients of accepted join requests | `null` |
+| `REFUSED JOIN` | Server negates Mobile Clients joining the game | `null` |
+| `ACCEPTED SPECTATE` | Server confirms Flutter Clients of accepted spectate requests  | `null` |
+| `REFUSED SPECTATE` | Server negates Flutter Clients spectating the game | `null` |
 
 # Messages examples by type
 
@@ -51,7 +51,7 @@ These are the keys that server will send to clients when needed.
 ```json
 {
     "type": "PLAYERS",
-    "payload": ""
+    "payload": null
 }
 
 ## Output (Server --> Clients)
