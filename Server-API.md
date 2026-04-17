@@ -41,18 +41,21 @@ These are the keys that server will send to clients when needed.
     "type": "JOIN",
     "payload": "Joe"
 }
+```
 ### MOVE
 ```json
 {
     "type": "PLAYERS",
     "payload": "RIGHT"
 }
+```
 ### JUMP
 ```json
 {
     "type": "PLAYERS",
     "payload": null
 }
+```
 
 ## Output (Server --> Clients)
 ### PLAYERS
@@ -63,6 +66,7 @@ These are the keys that server will send to clients when needed.
         /* WIP */
     }
 }
+```
 ### GAMESTATE
 ```json
 {
@@ -71,3 +75,4 @@ These are the keys that server will send to clients when needed.
         /* WIP */
     }
 }
+```
