@@ -1,38 +1,38 @@
 # Navision KPIs
 
-En aquest document es farà un anàlisi de les mètriques que voldríem enregistrar a Navision, el seu tipus i les taules necessàries per a poder-ho realitzar.
+En aquest document es farà una anàlisi de les mètriques que voldríem enregistrar a Navision, el seu tipus i les taules necessàries per a poder-ho realitzar.
 
 ## Indicadors seleccionats
 
-A continuació s'indicaran els indicadors que hem seleccionat per a monitorejar i poder treure mètriques del nostre joc.
-- **Temps promig que es triga en superar un nivell**
+A continuació s'indicaran els indicadors que hem seleccionat per a monitorar i poder treure mètriques del nostre joc.
+- **Temps mitjà que es triga a superar un nivell**
   - En aquest indicador volem saber quan triguen els jugadors en superar un nivell.
   - La unitat de mesura serà un enter que marcarà els segons (*s*).
-  - La peridiocitat en que recalcularà aquest indicador serà després de cada nivell (ja sigui superat o abandonat pels jugadors).
+  - La periocitat en què recalcularà aquest indicador serà després de cada nivell (ja sigui superat o abandonat per als jugadors).
   - Aquest indicador és necessari per a conèixer quins són els nivells que generen més o menys problemes als jugadors (massa fàcil o massa difícil).
   -  Permet identificar els nivells que no compleixen amb les expectatives de resolució i corregir-los.
-  - ***Exemple*** Tenim un nivell que des de l'equip de desenvolupament creiem que s'ha de superar en 30 segons (+/- 5 segons), però l'indicador ens mostra 20 segons. -> Potser que el nivell sigui massa fàcil pels jugadors i s'hagi de modificar per a presentar un repte como el que en realitat volem.
+  - ***Exemple*** Tenim un nivell que des de l'equip de desenvolupament creiem que s'ha de superar en 30 segons (+/- 5 segons), però l'indicador ens mostra 20 segons. -> Potser que el nivell sigui massa fàcil per als jugadors i s'hagi de modificar per a presentar un repte com el que en realitat volem.
 
 - **Quantitat de vegades que un jugador ha superat un nivell**
-  - En aquest indicador volem saber quantes vegades un jugador ha sigut capaç de superar un nivell.
+  - En aquest indicador volem saber quantes vegades un jugador ha estat capaç de superar un nivell.
   - La unitat de mesura seran un enter que indicarà la quantitat de vegades superats un nivell.
-  - La peridiocitat en que recalcularà aquest indicador serà després de que un jugador superi un nivell.
-  - Aquest indicador és necessari per a poder catalogar els diferents jugadors a cada nivell segons la quantitat de vegades que ha sigut capaç de superar-ho.
+  - La periocitat en què recalcularà aquest indicador serà després de que un jugador superi un nivell.
+  - Aquest indicador és necessari per a poder catalogar els diferents jugadors a cada nivell segons la quantitat de vegades que ha estat capaç de superar-ho.
   -  Permet identificar els jugadors més experts a cada nivell.
-  - ***Exemple*** Tenim un jugador que ha jugador el Nivell 3 25 vegades.
+  - ***Exemple*** Tenim un jugador que ha jugat el Nivell 3 25 vegades.
 
 
 - **Quantitat de jugadors que han superat un nivell**
-  - En aquest indicador volem saber quants jugadors superen cadascun dels nivells en promig.
+  - En aquest indicador volem saber quants jugadors superen cadascun dels nivells en mitjà.
   - La unitat de mesura seran un enter que indicarà la quantitat de jugadors que han superat un nivell.
-  - La peridiocitat en que recalcularà aquest indicador serà després de que un nivell hagi sigut superat.
-  - Aquest indicador és necessari per a conèixer com seria un grup promig del nostre grup i dissenyar nous nivells basats en aquesta mètrica.
+  - La periocitat en què recalcularà aquest indicador serà després de que un nivell hagi estat superat.
+  - Aquest indicador és necessari per a conèixer com seria un grup mitjà del nostre grup i dissenyar nous nivells basats en aquesta mètrica.
   - Permet identificar millorar nivells i crear-ne de nous tenint en compte la quantitat de jugadors que acostumen a jugar-los..
   - ***Exemple*** El nivell 3 sol ser superat per 6 jugadors.
 
 ## Taules a generar
 
-- **players** - Es guardan les dades necessàries pels jugadors:
+- **players** - es guarden les dades necessàries pels jugadors:
   - ID
   - Nom
   - Quantitat de partides
@@ -42,15 +42,15 @@ A continuació s'indicaran els indicadors que hem seleccionat per a monitorejar 
   - Hora de començament de la partida
   - Hora de finalització de la partida (es superen tots els nivells o ens quedem sense jugadors [menys de dos]).
 
-- **levels** - Es guarden les dades necessàries per a les estadísituqes dels nivells:
+- **levels** - Es guarden les dades necessàries per a les estadístiques dels nivells:
   - ID
-  - Estimaticó del temps per a completar-ho
+  - Estimació del temps per a completar-lo
 
 - **players_levels** - Es guarden les dades que convergen totes les taules anteriors:
   - ID
   - Temps en superar el nivell
-  - Hora a la que ha començat el nivell
-  - Hora a la que s'ha superat el nivell
+  - Hora a què ha començat el nivell
+  - Hora a què s'ha superat el nivell
   - ID partida
   - ID jugador
   - ID nivell
@@ -66,10 +66,10 @@ A continuació s'indicaran els indicadors que hem seleccionat per a monitorejar 
 
 ## Càlcul de les mètriques KPIs
 
-- **Temps promig que es triga en superar un nivell** 
+- **Temps mitjà que es triga a superar un nivell** 
   - Recorrem cadascun dels nivells a la taula *levels*.
-  - Busquem totes les entrades que tinguin l'ID a la taula *players_levels*.
-  - Calculem la mitjana de temps en superar el nivel.
+  - Busquem totes les entrades amb l'ID a la taula *players_levels*.
+  - Calculem la mitjana de temps en superar el nivell.
 
 - **Quantitat de vegades que un jugador ha superat un nivell**
   - Agafem tots els IDs dels nivells
@@ -79,6 +79,6 @@ A continuació s'indicaran els indicadors que hem seleccionat per a monitorejar 
 
 - **Quantitat de jugadors que han superat un nivell**
   - Agafem tots els IDs dels nivells.
-  - Busquem totes les entrades que tinguin l'ID a la taula *players_levels*.
-  - Agrupem els resultats per l'ID de la partida.
+  - Busquem totes les entrades amb l'ID del nivell a la taula *players_levels*.
+  - Agrupem els resultats per l'ID de la partida i obtenir la quantitat de jugadors que han jugat cada nivell.
   - Calculem la mitjana.
