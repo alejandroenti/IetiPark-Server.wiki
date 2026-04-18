@@ -27,7 +27,7 @@ These are the keys that server will send to clients when needed.
 | `PLAYERS` | Server sends information of current players | `JSON` |
 | `GAMESTATE` | Server sends information of current game, including players and match | `JSON` |
 | `START GAME` | Server informs that game goes from waiting room to play | `null` |
-| `WAIT GAME` | Server informs that game goes from play to waiting room | `null` |
+| `WAIT GAME` | Server informs that game goes from play to waiting room | `string` (reason) |
 | `ACCEPTED JOIN` | Server confirms Mobile Clients of accepted join requests | `null` |
 | `REFUSED JOIN` | Server negates Mobile Clients joining the game | `string` (reason) |
 | `ACCEPTED SPECTATE` | Server confirms Flutter Clients of accepted spectate requests  | `null` |
