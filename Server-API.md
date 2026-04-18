@@ -15,7 +15,7 @@ These are the keys that server expects to receive, and the additional informatio
 | `"type"` | Description | `"payload"` |
 |:--------------|:-------------|:--------|
 | `JOIN` | Mobile Client wants to join the game | `String` username |
-| `MOVE` | Mobile Client sends direction of movement | `String` ("LEFT" \| "RIGHT") |
+| `MOVE` | Mobile Client sends direction of movement | `String` ("LEFT" \| "RIGHT" \| "NONE") |
 | `JUMP` | Mobile Client sends action of jumping | `null` |
 | `SPECTATE` | Flutter Client joins game as spectator  | `null` |
 
