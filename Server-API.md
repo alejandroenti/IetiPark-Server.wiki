@@ -31,6 +31,7 @@ These are the keys that server will send to clients when needed.
 | `REFUSED JOIN` | Server negates Mobile Clients joining the game | `string` (reason) |
 | `ACCEPTED SPECTATE` | Server confirms Flutter Clients of accepted spectate requests  | `null` |
 | `REFUSED SPECTATE` | Server negates Flutter Clients spectating the game | `string` (reason) |
+| `INVALID MESSAGE` | Server sends info of why message is invalid | `string` (reason) |
 
 # Messages examples by type
 
