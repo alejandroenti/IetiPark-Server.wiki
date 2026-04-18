@@ -30,6 +30,7 @@ These are the keys that server will send to clients when needed.
 | `WAIT GAME` | Server informs that game goes from play to waiting room | `string` (reason) |
 | `ACCEPTED JOIN` | Server confirms Mobile Clients of accepted join requests | `null` |
 | `REFUSED JOIN` | Server negates Mobile Clients joining the game | `string` (reason) |
+| `REFUSED MOVE` | Server negates Mobile Clients input of movement | `string` (reason) |
 | `ACCEPTED SPECTATE` | Server confirms Flutter Clients of accepted spectate requests  | `null` |
 | `REFUSED SPECTATE` | Server negates Flutter Clients spectating the game | `string` (reason) |
 | `INVALID MESSAGE` | Server sends info of why message is invalid | `string` (reason) |
