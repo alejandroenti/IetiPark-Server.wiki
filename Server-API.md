@@ -67,7 +67,7 @@ These are the keys that server will send to clients when needed.
     "payload": [
         {
             "id": /* ... */,
-            "name": "Joe
+            "name": "Joe"
         },
         /* ... */
     ]
