@@ -76,7 +76,7 @@ These are the keys that server will send to clients when needed.
 ### GAMESTATE
 ```json
 {
-    "type": "PLAYERS",
+    "type": "GAMESTATE",
     "payload": [
         {
             "player": "Joe",
