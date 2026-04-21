@@ -24,8 +24,8 @@ These are the keys that server will send to clients when needed.
 
 | `"type"` | Description | `"payload"` |
 |:--------------|:-------------|:--------|
-| `PLAYERS` | Server sends information of current players | `JSON` |
-| `GAMESTATE` | Server sends information of current game, including players and match | `JSON` |
+| `PLAYERS` | Server sends information of current players | `Object[]` |
+| `GAMESTATE` | Server sends information of current game, including players and match | `Object[]` |
 | `START GAME` | Server informs that game goes from waiting room to play | `null` |
 | `WAIT GAME` | Server informs that game goes from play to waiting room | `string` (reason) |
 | `ACCEPTED JOIN` | Server confirms Mobile Clients of accepted join requests | `null` |
@@ -73,8 +73,13 @@ These are the keys that server will send to clients when needed.
 ```json
 {
     "type": "PLAYERS",
-    "payload": {
-        /* WIP */
-    }
+    "payload": [
+        {
+            "player": "Joe",
+            "x": 3.33,
+            "y": 4.44
+        },
+        /* ... */
+    ]
 }
 ```
