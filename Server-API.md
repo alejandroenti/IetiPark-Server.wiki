@@ -47,14 +47,14 @@ These are the keys that server will send to clients when needed.
 ### MOVE
 ```json
 {
-    "type": "PLAYERS",
+    "type": "MOVE",
     "payload": "RIGHT"
 }
 ```
 ### JUMP
 ```json
 {
-    "type": "PLAYERS",
+    "type": "JUMP",
     "payload": null
 }
 ```
@@ -73,7 +73,7 @@ These are the keys that server will send to clients when needed.
     ]
 }
 ```
-### GAMESTATE
+### GAME STATE
 ```json
 {
     "type": "GAME STATE",
