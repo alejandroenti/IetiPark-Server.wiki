@@ -17,7 +17,6 @@ These are the keys that server expects to receive, and the additional informatio
 | `JOIN` | Mobile Client wants to join the game | `String` (username) |
 | `MOVE` | Mobile Client sends direction of movement | `String` (`"LEFT"` \| `"RIGHT"` \| `"NONE"`) |
 | `JUMP` | Mobile Client sends action of jumping | `null` |
-| `SPECTATE` | Flutter Client joins game as spectator  | `null` |
 
 ## Output (Server --> Clients)
 These are the keys that server will send to clients when needed.
@@ -30,8 +29,6 @@ These are the keys that server will send to clients when needed.
 | `WAIT GAME` | Server informs that game goes from play to waiting room | `string` (reason) |
 | `ACCEPTED JOIN` | Server confirms Mobile Clients of accepted join requests | `null` |
 | `REFUSED JOIN` | Server negates Mobile Clients joining the game | `string` (reason) |
-| `ACCEPTED SPECTATE` | Server confirms Flutter Clients of accepted spectate requests  | `null` |
-| `REFUSED SPECTATE` | Server negates Flutter Clients spectating the game | `string` (reason) |
 | `INVALID MESSAGE` | Server sends info of why message is invalid | `string` (reason) |
 
 # Messages examples by type
