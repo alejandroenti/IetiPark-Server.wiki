@@ -64,9 +64,13 @@ These are the keys that server will send to clients when needed.
 ```json
 {
     "type": "PLAYERS",
-    "payload": {
-        /* WIP */
-    }
+    "payload": [
+        {
+            "id": /* ... */,
+            "name": "Joe
+        },
+        /* ... */
+    ]
 }
 ```
 ### GAMESTATE
