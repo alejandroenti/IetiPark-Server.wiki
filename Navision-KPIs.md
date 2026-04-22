@@ -62,9 +62,7 @@ A continuació s'indicaran els indicadors que hem seleccionat per a monitorar i 
   - ID nivell 
 
 ### Diagrama de la base de dades per a les KPIs
-<img width="884" height="523" alt="imatge" src="https://github.com/user-attachments/assets/f4d85214-fd04-4ceb-8f52-b32839ef9d57" />
-
-## Càlcul de les mètriques KPIs
+<img width="790" height="457" alt="Captura de pantalla de 2026-04-22 16-17-04" src="https://github.com/user-attachments/assets/720b1cb9-feb4-4d37-b3f8-1c99cc384a38" />
 
 - **Temps mitjà que es triga a superar un nivell** 
   - Recorrem cadascun dels nivells a la taula *levels*.
