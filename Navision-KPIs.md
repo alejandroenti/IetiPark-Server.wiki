@@ -64,6 +64,7 @@ A continuació s'indicaran els indicadors que hem seleccionat per a monitorar i 
 ### Diagrama de la base de dades per a les KPIs
 <img width="790" height="457" alt="Captura de pantalla de 2026-04-22 16-17-04" src="https://github.com/user-attachments/assets/720b1cb9-feb4-4d37-b3f8-1c99cc384a38" />
 
+## Càlcul de les KPIs
 - **Temps mitjà que es triga a superar un nivell** 
   - Recorrem cadascun dels nivells a la taula *levels*.
   - Busquem totes les entrades amb l'ID a la taula *players_levels*.
