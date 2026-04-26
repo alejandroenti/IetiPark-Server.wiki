@@ -77,19 +77,20 @@ These are the keys that server will send to clients when needed.
   "payload": {
     "players": [
       {
-        "name": "cliente_1",
-        "x": 20,
+        "name": "RIGHT",
+        "x": 587,
         "y": 337,
-        "isMovingLeft": false,
+        "isMovingLeft": true,
         "isMovingRight": false,
         "isJumping": false,
-        "hasKey": false
+        "hasKey": false,
+        "hasCompletedLevel": true
       }
     ],
     "currentLevel": {
       "name": "first_level",
-      "isDoorOpen": false,
-      "isKeyTaken": false
+      "isDoorOpen": true,
+      "isKeyTaken": true
     }
   }
 }
