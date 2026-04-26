@@ -30,6 +30,7 @@ These are the keys that server will send to clients when needed.
 | `ACCEPTED JOIN` | Server confirms Mobile Clients of accepted join requests | `null` |
 | `REFUSED JOIN` | Server negates Mobile Clients joining the game | `string` (reason) |
 | `INVALID MESSAGE` | Server sends info of why message is invalid | `string` (reason) |
+| `LEVEL CHANGED` | Server informs that level has changed | `string` (level name) |
 
 # Messages examples by type
 
