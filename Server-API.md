@@ -24,7 +24,7 @@ These are the keys that server will send to clients when needed.
 | `"type"` | Description | `"payload"` |
 |:--------------|:-------------|:--------|
 | `PLAYERS` | Server sends information of current players | `Object[]` |
-| `GAME STATE` | Server sends information of current game, including players and match | `Object[]` |
+| `GAME STATE` | Server sends information of current game, including players and match | `Object` |
 | `START GAME` | Server informs that game goes from waiting room to play | `null` |
 | `WAIT GAME` | Server informs that game goes from play to waiting room | `string` (reason) |
 | `ACCEPTED JOIN` | Server confirms Mobile Clients of accepted join requests | `null` |
@@ -73,14 +73,24 @@ These are the keys that server will send to clients when needed.
 ### GAME STATE
 ```json
 {
-    "type": "GAME STATE",
-    "payload": [
-        {
-            "player": "Joe",
-            "x": 3.33,
-            "y": 4.44
-        },
-        /* ... */
-    ]
+  "type": "GAME STATE",
+  "payload": {
+    "players": [
+      {
+        "name": "cliente_1",
+        "x": 20,
+        "y": 337,
+        "isMovingLeft": false,
+        "isMovingRight": false,
+        "isJumping": false,
+        "hasKey": false
+      }
+    ],
+    "currentLevel": {
+      "name": "first_level",
+      "isDoorOpen": false,
+      "isKeyTaken": false
+    }
+  }
 }
 ```
