@@ -91,7 +91,8 @@ These are the keys that server will send to clients when needed.
     "currentLevel": {
       "name": "first_level",
       "isDoorOpen": true,
-      "isKeyTaken": true
+      "isKeyTaken": true,
+      "isLeverActivated": true
     }
   }
 }
