@@ -33,33 +33,33 @@ A continuació s'indicaran els indicadors que hem seleccionat per a monitorar i 
 ## Taules a generar
 
 - **players** - es guarden les dades necessàries pels jugadors:
-  - ID
-  - Nom
-  - Quantitat de partides
+  - ```id```
+  - ```nom```
+  - ```quantitat_de_partides```
 
 - **games** - Es guarden les dades necessàries per a les partides:
-  - ID
-  - Hora de començament de la partida
-  - Hora de finalització de la partida (es superen tots els nivells o ens quedem sense jugadors [menys de dos]).
+  - ```id```
+  - ```hora_de_comencament_de_la_partida```
+  - ```hora_de_finalitzacio_de_la_partida``` (es superen tots els nivells o ens quedem sense jugadors [menys de dos]).
 
 - **levels** - Es guarden les dades necessàries per a les estadístiques dels nivells:
-  - ID
-  - Estimació del temps per a completar-lo
+  - ```id```
+  - ```estimacio_del_temps_per_a_completar_lo```
 
 - **players_levels** - Es guarden les dades que convergen totes les taules anteriors:
-  - ID
-  - Temps en superar el nivell
-  - Hora a què ha començat el nivell
-  - Hora a què s'ha superat el nivell
-  - ID partida
-  - ID jugador
-  - ID nivell
+  - ```id```
+  - ```temps_en_superar_el_nivell```
+  - ```hora_a_que_ha_comencat_el_nivell```
+  - ```hora_a_que_s_ha_superat_el_nivell```
+  - ```id_partida```
+  - ```id_jugador```
+  - ```id_nivell```
 
 - **player_categories** - Es guarden les categories que tenen els jugadors a cadascun dels nivells:
-  - ID
-  - Categoria
-  - ID jugador
-  - ID nivell 
+  - ```id```
+  - ```categoria```
+  - ```id_jugador```
+  - ```id_nivell```
 
 ### Diagrama de la base de dades per a les KPIs
 <img width="790" height="457" alt="Captura de pantalla de 2026-04-22 16-17-04" src="https://github.com/user-attachments/assets/720b1cb9-feb4-4d37-b3f8-1c99cc384a38" />
